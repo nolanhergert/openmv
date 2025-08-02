@@ -670,11 +670,20 @@ static int set_hmirror(omv_csi_t *csi, int enable) {
 }
 
 static int set_vflip(omv_csi_t *csi, int enable) {
+    /*
     uint8_t reg;
     int ret = omv_i2c_readb2(csi->i2c, csi->slv_addr, IMG_ORIENTATION, &reg);
     ret |= omv_i2c_writeb2(csi->i2c, csi->slv_addr, IMG_ORIENTATION, HIMAX_SET_VMIRROR(reg, enable));
     ret |= omv_i2c_writeb2(csi->i2c, csi->slv_addr, COMMAND_UPDATE, 0x01);
     return ret;
+    */
+   int ret = 0;
+   if (enable) {
+    ret |= omv_i2c_writeb2(csi->i2c, csi->slv_addr, TEST_PATTERN_MODE, 1 | (0x2 << 4));
+   } else {
+    ret |= omv_i2c_writeb2(csi->i2c, csi->slv_addr, TEST_PATTERN_MODE, 0));
+   }
+   return ret;
 }
 
 static int ioctl(omv_csi_t *csi, int request, va_list ap) {
